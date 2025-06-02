@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Books</title>
+    <link rel="stylesheet" href="/output.css"> <!-- Tailwind CSS file -->
+</head>
+<body class="bg-gray-100">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-600 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-white font-bold text-xl">
+                <a href="/home">Bookstore</a>
+            </div>
+            <ul class="flex space-x-6">
+                <li><a href="/home" class="text-white hover:text-gray-300">Home</a></li>
+                <li><a href="/book/userbook" class="text-white hover:text-gray-300">See My Books</a></li>
+                <li><a href="/publish-books" class="text-white hover:text-gray-300">Publish Books</a></li>
+                <li><a href="/book/allbooks" class="text-white hover:text-gray-300">All Books</a></li>
+                <li><a href="/contact" class="text-white hover:text-gray-300">Contact</a></li>
+                 <li><a href="/logout" class="hover:text-yellow-400">Log Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- All Books Section -->
+    <div class="container mx-auto p-6">
+        <h1 class="text-3xl font-semibold text-center mb-6">All Books</h1>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <% books.forEach(book => { %>
+                <div class="bg-white p-4 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <img src="<%= book.book_image_url %>" alt="<%= book.book_title %>" class="w-full h-40 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl font-medium text-gray-800 mb-2"><%= book.book_title %></h3>
+                    <p class="text-gray-600 mb-2">Category: <%= book.book_category %></p>
+                    <p class="text-gray-500 text-sm mb-4"><%= book.book_description %></p>
+                    <p class="text-gray-600 mb-4">Author: <%= book.book_author %></p>
+
+                    <!-- Form to add the book to the user -->
+                    <form action="/book/take" method="POST">
+                        <input type="hidden" name="book_id" value="<%= book.book_id %>">
+                        <input type="hidden" name="book_title" value="<%= book.book_title %>">
+                        <input type="hidden" name="book_category" value="<%= book.book_category %>">
+                        <input type="hidden" name="book_description" value="<%= book.book_description %>">
+                        <input type="hidden" name="book_author" value="<%= book.book_author %>">
+                        <input type="hidden" name="book_image_url" value="<%= book.book_image_url %>">
+                        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">ADD-BOOK</button>
+                    </form>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+    <footer class="bg-blue-600 text-white py-6">
+        <div class="container mx-auto text-center">
+            <div class="space-y-4">
+                <p class="text-lg">Contact me:</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="https://github.com/yourusername" target="_blank" class="hover:text-gray-300">GitHub</a>
+                    <a href="https://www.linkedin.com/in/yourlinkedin/" target="_blank" class="hover:text-gray-300">LinkedIn</a>
+                    <a href="https://leetcode.com/yourleetcode/" target="_blank" class="hover:text-gray-300">LeetCode</a>
+                    <p class="text-gray-300">Phone: +1234567890</p>
+                    <p class="text-gray-300">Email: your.email@example.com</p>
+                </div>
+            </div>
+            <div class="mt-4 text-sm">
+                <p>&copy; 2025 Your Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
